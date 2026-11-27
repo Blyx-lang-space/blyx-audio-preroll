@@ -2,7 +2,7 @@
   "name": "blyx-audio-preroll",
   "displayName": "Audio Preroll for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Prime a playback buffer and recover from underrun without emitting premature play commands.",
   "license": "MIT",
   "engines": {

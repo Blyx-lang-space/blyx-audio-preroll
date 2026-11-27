@@ -1,10 +1,12 @@
 # Audio Preroll
 
-![Package logo](https://github.com/Rahulchaube1/blyx-audio-preroll/raw/v0.1.1/editor/icon.png)
+![Greater racket-tailed drongo](https://github.com/Rahulchaube1/blyx-audio-preroll/raw/v0.1.2/editor/icon.png)
 
 Prime a playback buffer and recover from underrun without emitting premature play commands.
 
-Audio, images and video · framework · 0.1.1
+Audio, images and video · framework · 0.1.2
+
+Framework bird: Greater racket-tailed drongo.
 
 ## Drive the workflow
 
@@ -37,11 +39,11 @@ Run `blyxc native-run main.blyx` to reproduce `expected.txt`. Run `blyxc native-
 ## Try the published project
 
 ```sh
-nest demo audio_preroll@0.1.1
+nest demo audio_preroll@0.1.2
 blyxc native-run audio_preroll-demo/main.blyx
 ```
 
-Install with `nest add audio_preroll@0.1.1` and import `vendor::audio_preroll::audio_preroll`.
+Install with `nest add audio_preroll@0.1.2` and import `vendor::audio_preroll::audio_preroll`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
 

@@ -2,7 +2,9 @@
 
 Prime a playback buffer and recover from underrun without emitting premature play commands.
 
-Audio, images and video · framework · 0.1.1
+Audio, images and video · framework · 0.1.2
+
+Framework bird: Greater racket-tailed drongo.
 
 ## Drive the workflow
 
@@ -31,10 +33,10 @@ blyxc native-run main.blyx -- prime 8 fill 3 fill 5 underrun 2 fill 4 stop 0
 ## Try the published project
 
 ```sh
-nest demo audio_preroll@0.1.1
+nest demo audio_preroll@0.1.2
 blyxc native-run audio_preroll-demo/main.blyx
 ```
 
-Install with `nest add audio_preroll@0.1.1` and import `vendor::audio_preroll::audio_preroll`.
+Install with `nest add audio_preroll@0.1.2` and import `vendor::audio_preroll::audio_preroll`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
