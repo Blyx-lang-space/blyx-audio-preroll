@@ -1,0 +1,39 @@
+use std::cli;
+use vendor::audio_preroll::audio_preroll;
+
+fn main() {
+    let mut state = audio_preroll_start();
+    state = audio_preroll_step(state, "prime", 8.0);
+    println!(audio_preroll_command(state));
+    state = audio_preroll_step(state, "fill", 3.0);
+    println!(audio_preroll_command(state));
+    state = audio_preroll_step(state, "fill", 5.0);
+    println!(audio_preroll_command(state));
+    state = audio_preroll_step(state, "underrun", 2.0);
+    println!(audio_preroll_command(state));
+    state = audio_preroll_step(state, "fill", 4.0);
+    println!(audio_preroll_command(state));
+    state = audio_preroll_step(state, "stop", 0.0);
+    println!(audio_preroll_command(state));
+    println!(len(audio_preroll_step([], "bad", 0.0)));
+    println!(audio_preroll_command(audio_preroll_step(audio_preroll_start(), "unrecognized", 0.0)));
+    println!(len(audio_preroll_replay(args_new(), [1])));
+    let mut events = args_new();
+    events = args_push(events, "prime");
+    events = args_push(events, "fill");
+    events = args_push(events, "fill");
+    events = args_push(events, "underrun");
+    events = args_push(events, "fill");
+    events = args_push(events, "stop");
+    println!(audio_preroll_command(audio_preroll_replay(events, [8, 3, 5, 2, 4, 0])));
+    let branch_0 = audio_preroll_step([0, 0, 0], "prime", 1.0);
+    println!(at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && audio_preroll_command(branch_0) == "request_frames");
+    let branch_1 = audio_preroll_step([1, 2, 0], "fill", 1.0);
+    println!(at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && audio_preroll_command(branch_1) == "accept_frames");
+    let branch_2 = audio_preroll_step([1, 0, 0], "fill", 0.0);
+    println!(at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && audio_preroll_command(branch_2) == "start_audio");
+    let branch_3 = audio_preroll_step([2, 0, 0], "underrun", 1.0);
+    println!(at(branch_3, 0) == 1.0 && at(branch_3, 1) == 1.0 && audio_preroll_command(branch_3) == "pause_and_refill");
+    let branch_4 = audio_preroll_step([2, 0, 0], "stop", 0.0);
+    println!(at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && audio_preroll_command(branch_4) == "release_device");
+}

@@ -1,0 +1,27 @@
+{
+  "audio_preroll_start": {
+    "prefix": "audio_preroll_start",
+    "body": "audio_preroll_start()",
+    "description": "Audio Preroll \u00b7 Prime a playback buffer and recover from underrun without emitting premature play commands."
+  },
+  "audio_preroll_step": {
+    "prefix": "audio_preroll_step",
+    "body": "audio_preroll_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Audio Preroll \u00b7 Prime a playback buffer and recover from underrun without emitting premature play commands."
+  },
+  "audio_preroll_command": {
+    "prefix": "audio_preroll_command",
+    "body": "audio_preroll_command(${1:snapshot})",
+    "description": "Audio Preroll \u00b7 Prime a playback buffer and recover from underrun without emitting premature play commands."
+  },
+  "audio_preroll_replay": {
+    "prefix": "audio_preroll_replay",
+    "body": "audio_preroll_replay(${1:events}, ${2:values})",
+    "description": "Audio Preroll \u00b7 Prime a playback buffer and recover from underrun without emitting premature play commands."
+  },
+  "Import audio_preroll": {
+    "prefix": "use_audio_preroll",
+    "body": "use vendor::audio_preroll::audio_preroll;",
+    "description": "Import the installed Audio Preroll module"
+  }
+}

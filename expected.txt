@@ -1,0 +1,6 @@
+request_frames
+accept_frames
+start_audio
+pause_and_refill
+start_audio
+release_device
