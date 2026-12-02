@@ -1,0 +1,14 @@
+use std::cli;
+use std::text;
+use verification;
+
+fn main() {
+    let failed = audio_preroll_verify_install();
+    if failed != 0 {
+        stderr_line("audio_preroll: installation check failed");
+        stderr_line(int_text(failed));
+        stderr_line(audio_preroll_check_name(failed));
+        process_exit(1);
+    }
+    println!("audio_preroll: installation checks passed");
+}

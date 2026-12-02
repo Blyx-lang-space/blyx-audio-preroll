@@ -1,0 +1,61 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use audio_preroll;
+
+pub fn audio_preroll_verify_install() -> i64 {
+    let mut state = audio_preroll_start();
+    state = audio_preroll_step(state, "prime", 8.0);
+    if (audio_preroll_command(state)) != "request_frames" { return 1; }
+    state = audio_preroll_step(state, "fill", 3.0);
+    if (audio_preroll_command(state)) != "accept_frames" { return 2; }
+    state = audio_preroll_step(state, "fill", 5.0);
+    if (audio_preroll_command(state)) != "start_audio" { return 3; }
+    state = audio_preroll_step(state, "underrun", 2.0);
+    if (audio_preroll_command(state)) != "pause_and_refill" { return 4; }
+    state = audio_preroll_step(state, "fill", 4.0);
+    if (audio_preroll_command(state)) != "start_audio" { return 5; }
+    state = audio_preroll_step(state, "stop", 0.0);
+    if (audio_preroll_command(state)) != "release_device" { return 6; }
+    if (len(audio_preroll_step([], "bad", 0.0))) != 0 { return 7; }
+    if (audio_preroll_command(audio_preroll_step(audio_preroll_start(), "unrecognized", 0.0))) != "reject" { return 8; }
+    if (len(audio_preroll_replay(args_new(), [1]))) != 0 { return 9; }
+    let mut events = args_new();
+    events = args_push(events, "prime");
+    events = args_push(events, "fill");
+    events = args_push(events, "fill");
+    events = args_push(events, "underrun");
+    events = args_push(events, "fill");
+    events = args_push(events, "stop");
+    if (audio_preroll_command(audio_preroll_replay(events, [8, 3, 5, 2, 4, 0]))) != "release_device" { return 10; }
+    let branch_0 = audio_preroll_step([0, 0, 0], "prime", 1.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && audio_preroll_command(branch_0) == "request_frames") != true { return 11; }
+    let branch_1 = audio_preroll_step([1, 2, 0], "fill", 1.0);
+    if (at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && audio_preroll_command(branch_1) == "accept_frames") != true { return 12; }
+    let branch_2 = audio_preroll_step([1, 0, 0], "fill", 0.0);
+    if (at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && audio_preroll_command(branch_2) == "start_audio") != true { return 13; }
+    let branch_3 = audio_preroll_step([2, 0, 0], "underrun", 1.0);
+    if (at(branch_3, 0) == 1.0 && at(branch_3, 1) == 1.0 && audio_preroll_command(branch_3) == "pause_and_refill") != true { return 14; }
+    let branch_4 = audio_preroll_step([2, 0, 0], "stop", 0.0);
+    if (at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && audio_preroll_command(branch_4) == "release_device") != true { return 15; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn audio_preroll_check_name(code: i64) -> str {
+    if code == 1 { return "prime 8.0: request_frames"; }
+    if code == 2 { return "fill 3.0: accept_frames"; }
+    if code == 3 { return "fill 5.0: start_audio"; }
+    if code == 4 { return "underrun 2.0: pause_and_refill"; }
+    if code == 5 { return "fill 4.0: start_audio"; }
+    if code == 6 { return "stop 0.0: release_device"; }
+    if code == 7 { return "len(audio_preroll_step([], \"bad\", 0.0))"; }
+    if code == 8 { return "audio_preroll_command(audio_preroll_step(audio_preroll_start(), \"unrecognized\", 0.0))"; }
+    if code == 9 { return "len(audio_preroll_replay(args_new(), [1]))"; }
+    if code == 10 { return "audio_preroll_command(audio_preroll_replay(events, [8, 3, 5, 2, 4, 0]))"; }
+    if code == 11 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && audio_preroll_command(branch_0) == \"request_frames\""; }
+    if code == 12 { return "at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && audio_preroll_command(branch_1) == \"accept_frames\""; }
+    if code == 13 { return "at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && audio_preroll_command(branch_2) == \"start_audio\""; }
+    if code == 14 { return "at(branch_3, 0) == 1.0 && at(branch_3, 1) == 1.0 && audio_preroll_command(branch_3) == \"pause_and_refill\""; }
+    if code == 15 { return "at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && audio_preroll_command(branch_4) == \"release_device\""; }
+    ""
+}
