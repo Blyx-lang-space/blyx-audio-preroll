@@ -66,3 +66,10 @@ To call the 15 checks from your own Blyx test program, import `vendor::audio_pre
 The [Blyx framework editor source](https://github.com/Rahulchaube1/blyxxxx/tree/framework-editors-2026.12/editors/frameworks) also documents the editor editions.
 
 <!-- /blyx-installation-check -->
+
+<!-- blyx-batch-api -->
+## Resume a partially accepted event batch
+
+Import `vendor::audio_preroll::batch`. Pass the current state, an event list and a parallel numeric vector to `audio_preroll_replay_chunk(state, events, values)`. The receipt is `[status, accepted, phase, saved, prior_action]`. Status 0 means every event was accepted. Status 1 identifies the first rejected event at the zero-based index `accepted`. Call `audio_preroll_resume(receipt)` to recover the last accepted checkpoint, correct the failed event and submit the remaining input. Unequal input lengths return `[2, 0]`. Invalid starting states return `[3, 0]`.
+
+Run `blyxc native-run vendor/audio_preroll/batch_example.blyx` from an extracted Nest package. It accepts the `prime` event, stops at an unknown event and resumes from the checkpoint through `stop`. The final command is `release_device`.

@@ -1,0 +1,13 @@
+use std::cli;
+use audio_preroll;
+use batch;
+
+fn main() {
+    let first = audio_preroll_replay_chunk(audio_preroll_start(), args_push(args_push(args_new(), "prime"), "unrecognized"), [8.0, 0]);
+    let checkpoint = audio_preroll_resume(first);
+    let tail = audio_preroll_replay_chunk(checkpoint, args_push(args_push(args_push(args_push(args_push(args_new(), "fill"), "fill"), "underrun"), "fill"), "stop"), [3.0, 5.0, 2.0, 4.0, 0.0]);
+    println!("Accepted events before retry");
+    println!(at(first, 1));
+    println!(audio_preroll_command(checkpoint));
+    println!(audio_preroll_command(audio_preroll_resume(tail)));
+}

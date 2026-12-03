@@ -1,0 +1,23 @@
+use std::cli;
+use audio_preroll;
+use batch;
+
+fn main() {
+    let first = audio_preroll_replay_chunk(audio_preroll_start(), args_push(args_push(args_new(), "prime"), "unrecognized"), [8.0, 0]);
+    let checkpoint = audio_preroll_resume(first);
+    let tail = audio_preroll_replay_chunk(checkpoint, args_push(args_push(args_push(args_push(args_push(args_new(), "fill"), "fill"), "underrun"), "fill"), "stop"), [3.0, 5.0, 2.0, 4.0, 0.0]);
+    if at(first, 0) != 1.0 || at(first, 1) != 1.0 || audio_preroll_command(checkpoint) != "request_frames" { process_exit(1); }
+    if at(tail, 0) != 0.0 || at(tail, 1) != 5.0 { process_exit(2); }
+    let expected = audio_preroll_replay(args_push(args_push(args_push(args_push(args_push(args_push(args_new(), "prime"), "fill"), "fill"), "underrun"), "fill"), "stop"), [8.0, 3.0, 5.0, 2.0, 4.0, 0.0]);
+    let recovered = audio_preroll_resume(tail);
+    if len(recovered) != 3 || audio_preroll_command(recovered) != "release_device" { process_exit(3); }
+    let mut i = 0;
+    while i < 3 { if at(expected, i) != at(recovered, i) { process_exit(4); } i += 1; }
+    let empty = audio_preroll_replay_chunk(checkpoint, args_new(), []);
+    if at(empty, 0) != 0.0 || at(empty, 1) != 0.0 || audio_preroll_command(audio_preroll_resume(empty)) != "request_frames" { process_exit(5); }
+    if at(audio_preroll_replay_chunk(checkpoint, args_new(), [1]), 0) != 2.0 { process_exit(6); }
+    if at(audio_preroll_replay_chunk([], args_new(), []), 0) != 3.0 { process_exit(7); }
+    if len(audio_preroll_resume([0, 0, -1, 0, 0])) != 0 || len(audio_preroll_resume([7, 0, 0, 0, 0])) != 0 { process_exit(8); }
+    let refused = audio_preroll_replay_chunk(audio_preroll_start(), args_push(args_new(), "unrecognized"), [0]);
+    if at(refused, 0) != 1.0 || at(refused, 1) != 0.0 { process_exit(9); }
+}
