@@ -1,0 +1,16 @@
+use std::cli;
+use window;
+use audio_preroll;
+
+fn main() {
+    let initial = audio_preroll_cursor();
+    let first = audio_preroll_replay_window(initial, 0, args_push(args_new(), "prime"), [8.0]);
+    let remaining = args_push(args_push(args_push(args_push(args_push(args_push(args_new(), "prime"), "fill"), "fill"), "underrun"), "fill"), "stop");
+    let values = [8.0, 3.0, 5.0, 2.0, 4.0, 0.0];
+    let finished = audio_preroll_replay_window(first, 0, remaining, values);
+    let repeated = audio_preroll_replay_window(finished, 0, remaining, values);
+    println!(at(first, 1));
+    println!(at(finished, 1));
+    println!(at(repeated, 1));
+    println!(audio_preroll_command([at(repeated, 2), at(repeated, 3), at(repeated, 4)]));
+}
